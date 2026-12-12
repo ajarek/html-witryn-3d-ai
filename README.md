@@ -1,0 +1,1 @@
+Prompt do budowy tej strony w Codex : Stwórz ciemną, atrakcyjną witrynę 3D dla marki zajmującej się sztuczną inteligencją o nazwie NeuroCore. Sześć sekcji: bohater, funkcje, demo na żywo, aktualności o sztucznej inteligencji, ceny, nowości
