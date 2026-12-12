@@ -1,0 +1,1358 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#080a0f" />
+    <title>NeuroCore — inteligencja, która działa</title>
+    <meta
+      name="description"
+      content="NeuroCore łączy modele AI, dane i automatyzację w jednym inteligentnym systemie."
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap");
+      :root {
+        --bg: #080a0f;
+        --panel: #0e1119;
+        --line: rgba(255, 255, 255, 0.09);
+        --muted: #858b9b;
+        --text: #f2f4fa;
+        --mint: #a6ffd4;
+        --violet: #a88bff;
+        --mono: "DM Mono", monospace;
+        --sans: "Manrope", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        overflow-x: hidden;
+      }
+      body:before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.13;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+        z-index: 10;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      .wrap {
+        width: min(1200px, calc(100% - 48px));
+        margin: auto;
+      }
+      .mono,
+      .eyebrow,
+      .tag,
+      .nav-links,
+      .metric-label {
+        font-family: var(--mono);
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        font-size: 10px;
+      }
+      .eyebrow {
+        color: var(--mint);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .eyebrow:before {
+        content: "";
+        width: 20px;
+        height: 1px;
+        background: var(--mint);
+      }
+      .nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 20;
+        background: rgba(8, 10, 15, 0.72);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+      }
+      .nav-inner {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+      .brand-mark {
+        width: 26px;
+        height: 26px;
+        border: 1px solid rgba(166, 255, 212, 0.45);
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        color: var(--mint);
+        font-size: 14px;
+        box-shadow: 0 0 18px #a6ffd425;
+      }
+      .nav-links {
+        display: flex;
+        gap: 28px;
+        color: #a6aaba;
+        font-size: 9px;
+      }
+      .nav-links a:hover {
+        color: var(--mint);
+      }
+      .nav-cta {
+        font-size: 11px;
+        padding: 10px 15px;
+        border: 1px solid var(--line);
+        border-radius: 5px;
+      }
+      .nav-cta:hover {
+        border-color: var(--mint);
+        color: var(--mint);
+      }
+      .hero {
+        min-height: 760px;
+        padding: 150px 0 72px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+      .hero h1 {
+        font-size: clamp(54px, 7vw, 92px);
+        line-height: 0.98;
+        letter-spacing: -0.075em;
+        margin: 24px 0;
+      }
+      .hero h1 span {
+        color: var(--mint);
+        text-shadow: 0 0 35px #a6ffd42e;
+      }
+      .lead {
+        max-width: 470px;
+        color: #a2a7b5;
+        line-height: 1.75;
+        font-size: 15px;
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        margin: 32px 0 42px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 18px;
+        border-radius: 5px;
+        font-weight: 700;
+        font-size: 12px;
+        transition: 0.2s;
+      }
+      .btn-primary {
+        background: var(--mint);
+        color: #07120d;
+        box-shadow: 0 0 35px #a6ffd425;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 45px #a6ffd44c;
+      }
+      .btn-ghost {
+        border: 1px solid var(--line);
+        color: #d8dbe5;
+      }
+      .btn-ghost:hover {
+        border-color: #a6ffd466;
+      }
+      .arrow {
+        font-size: 16px;
+      }
+      .proof {
+        display: flex;
+        gap: 26px;
+        align-items: center;
+        color: #818797;
+        font-size: 10px;
+      }
+      .proof strong {
+        display: block;
+        color: #e8eaf1;
+        font-family: var(--mono);
+        font-size: 13px;
+        margin-bottom: 4px;
+      }
+      .visual {
+        height: 530px;
+        position: relative;
+        perspective: 900px;
+      }
+      .orb-shell {
+        position: absolute;
+        width: min(460px, 100%);
+        aspect-ratio: 1;
+        left: 50%;
+        top: 48%;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        filter: drop-shadow(0 0 65px #8e6aff28);
+      }
+      #neuron {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .orbit {
+        position: absolute;
+        inset: 11%;
+        border: 1px solid #a88bff22;
+        border-radius: 50%;
+        transform: rotateX(68deg) rotateZ(-20deg);
+        animation: orbit 22s linear infinite;
+      }
+      .orbit.two {
+        inset: 2%;
+        transform: rotateX(72deg) rotateZ(50deg);
+        border-color: #a6ffd41c;
+        animation-duration: 30s;
+        animation-direction: reverse;
+      }
+      .orbit:after {
+        content: "";
+        position: absolute;
+        left: 15%;
+        top: 4%;
+        width: 7px;
+        height: 7px;
+        background: var(--mint);
+        border-radius: 50%;
+        box-shadow: 0 0 18px var(--mint);
+      }
+      @keyframes orbit {
+        to {
+          transform: rotateX(68deg) rotateZ(340deg);
+        }
+      }
+      .hud {
+        position: absolute;
+        background: rgba(13, 16, 24, 0.82);
+        border: 1px solid var(--line);
+        backdrop-filter: blur(12px);
+        padding: 13px 15px;
+        border-radius: 6px;
+        box-shadow: 0 12px 40px #0005;
+      }
+      .hud-a {
+        top: 14%;
+        right: 0;
+      }
+      .hud-b {
+        bottom: 15%;
+        left: 0;
+      }
+      .hud-label {
+        font: 9px var(--mono);
+        color: #838b9c;
+        letter-spacing: 0.1em;
+      }
+      .hud-value {
+        font: 14px var(--mono);
+        color: var(--mint);
+        margin-top: 7px;
+      }
+      .pulse {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        background: var(--mint);
+        border-radius: 50%;
+        margin-right: 7px;
+        box-shadow: 0 0 10px var(--mint);
+      }
+      .hero-glow {
+        position: absolute;
+        width: 700px;
+        height: 700px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #34256a33, transparent 68%);
+        right: -10%;
+        top: 0;
+        pointer-events: none;
+      }
+      .scroll-mark {
+        position: absolute;
+        bottom: 28px;
+        left: 50%;
+        font: 9px var(--mono);
+        color: #646a78;
+        letter-spacing: 0.12em;
+      }
+      .section {
+        padding: 110px 0;
+        border-top: 1px solid #ffffff0b;
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 42px;
+      }
+      .section h2 {
+        font-size: clamp(36px, 5vw, 58px);
+        letter-spacing: -0.065em;
+        line-height: 1.02;
+        margin: 15px 0 0;
+      }
+      .section-intro {
+        max-width: 350px;
+        color: #9298a7;
+        line-height: 1.7;
+        font-size: 13px;
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .feature {
+        padding: 28px;
+        background: linear-gradient(145deg, #121620, #0c0e14);
+        border: 1px solid var(--line);
+        min-height: 235px;
+        position: relative;
+        overflow: hidden;
+        transition: 0.25s;
+      }
+      .feature:hover {
+        transform: translateY(-4px);
+        border-color: #a6ffd433;
+      }
+      .feature-icon {
+        width: 38px;
+        height: 38px;
+        border: 1px solid #a6ffd433;
+        border-radius: 10px;
+        color: var(--mint);
+        display: grid;
+        place-items: center;
+        font-size: 17px;
+        margin-bottom: 30px;
+        background: #a6ffd40a;
+      }
+      .feature h3 {
+        font-size: 17px;
+        margin: 0 0 10px;
+        letter-spacing: -0.03em;
+      }
+      .feature p {
+        font-size: 12px;
+        line-height: 1.7;
+        color: #9298a7;
+        margin: 0;
+        max-width: 290px;
+      }
+      .feature .num {
+        position: absolute;
+        right: 22px;
+        top: 22px;
+        color: #626979;
+      }
+      .demo-layout {
+        display: grid;
+        grid-template-columns: 0.75fr 1.25fr;
+        gap: 55px;
+        align-items: center;
+      }
+      .demo-copy p {
+        color: #999faf;
+        line-height: 1.8;
+        font-size: 13px;
+        max-width: 370px;
+      }
+      .demo-points {
+        display: grid;
+        gap: 13px;
+        margin: 28px 0;
+      }
+      .demo-point {
+        font: 10px var(--mono);
+        color: #c3c7d2;
+      }
+      .demo-point b {
+        color: var(--mint);
+        font-weight: 400;
+        margin-right: 10px;
+      }
+      .chat {
+        background: #0d1017;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 30px 90px #0006;
+      }
+      .chat-top {
+        height: 51px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 18px;
+        font: 10px var(--mono);
+        color: #b4bac8;
+      }
+      .online {
+        color: var(--mint);
+        font-size: 9px;
+      }
+      .chat-messages {
+        padding: 24px;
+        min-height: 275px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .msg {
+        font-size: 12px;
+        line-height: 1.65;
+        padding: 12px 15px;
+        border-radius: 8px;
+        max-width: 82%;
+      }
+      .msg.ai {
+        background: #171b26;
+        color: #d4d7e0;
+        border: 1px solid #ffffff0a;
+        align-self: flex-start;
+      }
+      .msg.user {
+        background: #a6ffd4;
+        color: #07120d;
+        align-self: flex-end;
+      }
+      .typing {
+        display: flex;
+        gap: 4px;
+        padding: 4px 0;
+      }
+      .typing i {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--mint);
+        animation: blink 1s infinite;
+      }
+      .typing i:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .typing i:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0.2;
+        }
+      }
+      .chat-form {
+        display: flex;
+        gap: 8px;
+        padding: 12px;
+        border-top: 1px solid var(--line);
+      }
+      .chat-form input {
+        flex: 1;
+        background: #12151d;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        padding: 12px;
+        color: white;
+        font-size: 11px;
+        outline: none;
+      }
+      .chat-form input:focus {
+        border-color: #a6ffd444;
+      }
+      .chat-form button {
+        background: var(--mint);
+        border: 0;
+        border-radius: 5px;
+        padding: 0 15px;
+        color: #07120d;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      .news-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr 1fr;
+        gap: 12px;
+      }
+      .story {
+        min-height: 310px;
+        padding: 25px;
+        border: 1px solid var(--line);
+        background: #0e1119;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        overflow: hidden;
+      }
+      .story:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse at 75% 15%, #7050dc35, transparent 55%),
+          linear-gradient(0deg, #0e1119 15%, transparent 100%);
+      }
+      .story:first-child:before {
+        background:
+          radial-gradient(ellipse at 60% 20%, #31c99038, transparent 55%),
+          linear-gradient(0deg, #0e1119 15%, transparent 100%);
+      }
+      .story > * {
+        position: relative;
+      }
+      .story .tag {
+        color: var(--mint);
+        margin-bottom: 13px;
+      }
+      .story h3 {
+        font-size: 19px;
+        letter-spacing: -0.04em;
+        line-height: 1.3;
+        margin: 0 0 10px;
+      }
+      .story p {
+        font-size: 11px;
+        line-height: 1.7;
+        color: #969cac;
+        margin: 0;
+      }
+      .story-foot {
+        margin-top: 24px;
+        font: 9px var(--mono);
+        color: #6e7483;
+      }
+      .pricing-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 42px;
+      }
+      .billing {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        font-size: 11px;
+        color: #959baa;
+      }
+      .toggle {
+        width: 38px;
+        height: 21px;
+        border-radius: 12px;
+        border: 0;
+        background: #29302e;
+        padding: 3px;
+        cursor: pointer;
+      }
+      .toggle:after {
+        content: "";
+        display: block;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: var(--mint);
+        transition: 0.2s;
+      }
+      .toggle.annual:after {
+        transform: translateX(17px);
+      }
+      .save {
+        color: var(--mint);
+        font: 9px var(--mono);
+      }
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .plan {
+        border: 1px solid var(--line);
+        padding: 27px;
+        background: #0d1017;
+        position: relative;
+      }
+      .plan.featured {
+        border-color: #a6ffd466;
+        background: linear-gradient(150deg, #111a1b, #0d1017 55%);
+      }
+      .popular {
+        position: absolute;
+        right: 16px;
+        top: 16px;
+        color: var(--mint);
+        font: 8px var(--mono);
+        letter-spacing: 0.1em;
+      }
+      .plan-name {
+        font: 10px var(--mono);
+        color: #9ba1b0;
+        letter-spacing: 0.1em;
+      }
+      .price {
+        font-size: 43px;
+        letter-spacing: -0.07em;
+        margin: 22px 0 4px;
+      }
+      .price small {
+        font-size: 12px;
+        color: #8e94a2;
+        letter-spacing: 0;
+      }
+      .plan-desc {
+        font-size: 11px;
+        color: #858b9b;
+        min-height: 38px;
+        line-height: 1.6;
+      }
+      .plan ul {
+        list-style: none;
+        padding: 18px 0;
+        margin: 20px 0;
+        border-top: 1px solid var(--line);
+        display: grid;
+        gap: 13px;
+        color: #c1c5cf;
+        font-size: 11px;
+      }
+      .plan li:before {
+        content: "＋";
+        color: var(--mint);
+        margin-right: 9px;
+      }
+      .plan .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .newsletter {
+        padding: 58px;
+        background:
+          radial-gradient(ellipse at 85% 50%, #5c48a01f, transparent 50%),
+          #0e1119;
+        border: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        gap: 40px;
+        align-items: center;
+      }
+      .newsletter h2 {
+        font-size: 38px;
+        margin: 10px 0;
+        letter-spacing: -0.06em;
+      }
+      .newsletter p {
+        color: #9298a7;
+        font-size: 12px;
+      }
+      .signup {
+        display: flex;
+        width: min(400px, 100%);
+        border-bottom: 1px solid #545b68;
+        padding: 8px 0;
+      }
+      .signup input {
+        background: none;
+        border: 0;
+        outline: none;
+        color: white;
+        flex: 1;
+        font-size: 12px;
+      }
+      .signup button {
+        border: 0;
+        background: none;
+        color: var(--mint);
+        cursor: pointer;
+        font-size: 19px;
+      }
+      .success {
+        color: var(--mint);
+        font: 10px var(--mono);
+        min-height: 14px;
+        margin-top: 8px;
+      }
+      .footer {
+        padding: 32px 0 44px;
+        color: #6f7584;
+        font-size: 10px;
+      }
+      .foot-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .foot-links {
+        display: flex;
+        gap: 22px;
+      }
+      .foot-links a:hover {
+        color: var(--mint);
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+      @media (max-width: 850px) {
+        .nav-links {
+          display: none;
+        }
+        .hero {
+          padding-top: 120px;
+          min-height: auto;
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .visual {
+          height: 420px;
+          grid-row: 1;
+        }
+        .hero-copy {
+          grid-row: 2;
+        }
+        .hero h1 {
+          font-size: 66px;
+        }
+        .scroll-mark {
+          display: none;
+        }
+        .demo-layout {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .news-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .story:first-child {
+          grid-column: span 2;
+        }
+        .section {
+          padding: 82px 0;
+        }
+        .newsletter {
+          padding: 36px;
+          display: block;
+        }
+        .signup {
+          margin-top: 28px;
+        }
+        .newsletter h2 {
+          font-size: 33px;
+        }
+      }
+      @media (max-width: 580px) {
+        .wrap {
+          width: calc(100% - 34px);
+        }
+        .nav-inner {
+          height: 62px;
+        }
+        .nav-cta {
+          font-size: 10px;
+        }
+        .hero {
+          padding: 92px 0 54px;
+        }
+        .visual {
+          height: 320px;
+        }
+        .hero h1 {
+          font-size: 56px;
+        }
+        .lead {
+          font-size: 13px;
+        }
+        .actions {
+          margin: 24px 0 32px;
+        }
+        .proof {
+          gap: 16px;
+        }
+        .features,
+        .plans {
+          grid-template-columns: 1fr;
+        }
+        .feature {
+          min-height: 190px;
+        }
+        .section-head,
+        .pricing-top {
+          display: block;
+        }
+        .section-intro {
+          margin-top: 18px;
+        }
+        .billing {
+          margin-top: 24px;
+        }
+        .news-grid {
+          grid-template-columns: 1fr;
+        }
+        .story:first-child {
+          grid-column: auto;
+        }
+        .story {
+          min-height: 260px;
+        }
+        .chat-messages {
+          padding: 16px;
+          min-height: 250px;
+        }
+        .msg {
+          max-width: 93%;
+        }
+        .foot-inner {
+          align-items: flex-start;
+          gap: 20px;
+          flex-direction: column;
+        }
+        .foot-links {
+          flex-wrap: wrap;
+        }
+        .newsletter {
+          padding: 27px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#home"
+          ><span class="brand-mark">◈</span> neurocore</a
+        >
+        <div class="nav-links">
+          <a href="#mozliwosci">MOŻLIWOŚCI</a><a href="#demo">DEMO</a
+          ><a href="#insights">INSIGHTS</a><a href="#cennik">CENNIK</a>
+        </div>
+        <a class="nav-cta" href="#cennik"
+          >Zacznij teraz <span style="color: var(--mint)">↗</span></a
+        >
+      </div>
+    </nav>
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-glow"></div>
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">Inteligencja nowej generacji</div>
+            <h1>Myśl szybciej.<br /><span>Działaj mądrzej.</span></h1>
+            <p class="lead">
+              Jedna platforma. Nieograniczone możliwości. NeuroCore zamienia
+              złożone dane w decyzje, które napędzają Twój biznes.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#demo"
+                >Poznaj NeuroCore <span class="arrow">↗</span></a
+              ><a class="btn btn-ghost" href="#mozliwosci"
+                >Zobacz możliwości <span class="arrow">↓</span></a
+              >
+            </div>
+            <div class="proof">
+              <div><strong>12.8M+</strong>operacji dziennie</div>
+              <div><strong>99.98%</strong>dostępności systemu</div>
+              <div><strong>4.9/5</strong>ocena zespołów</div>
+            </div>
+          </div>
+          <div class="visual">
+            <div class="orb-shell">
+              <canvas
+                id="neuron"
+                aria-label="Animowana wizualizacja sieci neuronowej"
+              ></canvas>
+              <div class="orbit"></div>
+              <div class="orbit two"></div>
+            </div>
+            <div class="hud hud-a">
+              <div class="hud-label">CORE STATUS</div>
+              <div class="hud-value"><i class="pulse"></i>OPTIMAL</div>
+            </div>
+            <div class="hud hud-b">
+              <div class="hud-label">NEURAL ACTIVITY</div>
+              <div class="hud-value">
+                98.42%
+                <span style="font-size: 9px; color: #858b9b">↑ 12.8%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-mark">PRZEWIŃ, ABY ODKRYĆ　↓</div>
+      </section>
+      <section class="section" id="mozliwosci">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Jeden system. Pełen potencjał.</div>
+              <h2>AI, która pracuje<br />na Twoich zasadach.</h2>
+            </div>
+            <p class="section-intro">
+              Od pierwszego pomysłu do mierzalnego wyniku. Wszystkie narzędzia,
+              których potrzebuje Twój zespół, w jednym miejscu.
+            </p>
+          </div>
+          <div class="features">
+            <article class="feature reveal">
+              <span class="num mono">01 / 06</span>
+              <div class="feature-icon">⌘</div>
+              <h3>Modele, które rozumieją</h3>
+              <p>
+                Zaawansowane modele językowe dopasowane do Twojej branży, tonu i
+                unikalnych danych.
+              </p>
+            </article>
+            <article class="feature reveal">
+              <span class="num mono">02 / 06</span>
+              <div class="feature-icon">⟁</div>
+              <h3>Autonomia z kontrolą</h3>
+              <p>
+                Agenci AI realizują wieloetapowe zadania, a Ty zawsze widzisz,
+                co dzieje się pod maską.
+              </p>
+            </article>
+            <article class="feature reveal">
+              <span class="num mono">03 / 06</span>
+              <div class="feature-icon">⌁</div>
+              <h3>Łącz swoje narzędzia</h3>
+              <p>
+                Połącz CRM, dokumenty i aplikacje w jeden spójny ekosystem bez
+                wąskich gardeł.
+              </p>
+            </article>
+            <article class="feature reveal">
+              <span class="num mono">04 / 06</span>
+              <div class="feature-icon">⟲</div>
+              <h3>Automatyzuj przepływy</h3>
+              <p>
+                Zamień powtarzalne procesy w inteligentne przepływy, które uczą
+                się przy każdym zadaniu.
+              </p>
+            </article>
+            <article class="feature reveal">
+              <span class="num mono">05 / 06</span>
+              <div class="feature-icon">◉</div>
+              <h3>Bezpieczeństwo w centrum</h3>
+              <p>
+                Twoje dane są szyfrowane, prywatne i zawsze pod Twoją kontrolą.
+                Zgodność z RODO.
+              </p>
+            </article>
+            <article class="feature reveal">
+              <span class="num mono">06 / 06</span>
+              <div class="feature-icon">↗</div>
+              <h3>Wyniki w czasie rzeczywistym</h3>
+              <p>
+                Śledź wydajność i wpływ AI dzięki czytelnym analizom oraz
+                praktycznym wnioskom.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="demo">
+        <div class="wrap demo-layout">
+          <div class="demo-copy reveal">
+            <div class="eyebrow">Dotknij możliwości</div>
+            <h2>Twoja kolej.<br />Zapytaj AI.</h2>
+            <p>
+              Przetestuj NeuroCore w praktyce. Wpisz pytanie i zobacz, jak Twoja
+              nowa inteligencja odpowiada w kilka sekund.
+            </p>
+            <div class="demo-points">
+              <div class="demo-point">
+                <b>✳</b> Odpowiedzi oparte na kontekście
+              </div>
+              <div class="demo-point">
+                <b>✳</b> Rozumienie języka naturalnego
+              </div>
+              <div class="demo-point">
+                <b>✳</b> Prywatność wbudowana w projekt
+              </div>
+            </div>
+            <span class="tag" style="color: #727988"
+              >DEMO INTERAKTYWNE · WERSJA 1.0</span
+            >
+          </div>
+          <div class="chat reveal">
+            <div class="chat-top">
+              <span>◈ &nbsp; NEUROCORE / ASSISTANT</span
+              ><span class="online">● ONLINE</span>
+            </div>
+            <div class="chat-messages" id="messages">
+              <div class="msg ai">
+                Cześć! Jestem NeuroCore. W czym mogę dziś pomóc Twojemu
+                zespołowi?
+              </div>
+              <div class="msg user">Jak AI może usprawnić obsługę klienta?</div>
+              <div class="msg ai">
+                AI może przejąć rutynowe pytania, skrócić czas odpowiedzi i
+                wspierać konsultantów kontekstem rozmowy. Zacznij od
+                najczęstszych zgłoszeń — zespoły zwykle najszybciej widzą tam
+                efekty.
+              </div>
+            </div>
+            <form class="chat-form" id="chatForm">
+              <input
+                id="chatInput"
+                aria-label="Wiadomość do NeuroCore"
+                placeholder="Zapytaj o cokolwiek..."
+              /><button aria-label="Wyślij wiadomość">↗</button>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="insights">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">NeuroCore / Insights</div>
+              <h2>Myślenie o przyszłości.</h2>
+            </div>
+            <p class="section-intro">
+              Świeże perspektywy, praktyczne pomysły i sygnały, które zmieniają
+              świat AI.
+            </p>
+          </div>
+          <div class="news-grid">
+            <article class="story reveal">
+              <span class="tag">PERSPEKTYWY · 8 MIN</span>
+              <h3>Agenci AI w zespole. Od eksperymentu do codziennej pracy.</h3>
+              <p>
+                Co się zmienia, kiedy sztuczna inteligencja przestaje być
+                narzędziem i staje się współpracownikiem?
+              </p>
+              <div class="story-foot">NEUROCORE RESEARCH　↗</div>
+            </article>
+            <article class="story reveal">
+              <span class="tag">PRODUKT · 5 MIN</span>
+              <h3>Twoje dane. Twoje modele. Twoje reguły.</h3>
+              <p>
+                Jak połączyć elastyczność nowoczesnych modeli z kontrolą, której
+                potrzebuje biznes.
+              </p>
+              <div class="story-foot">NEUROCORE LABS　↗</div>
+            </article>
+            <article class="story reveal">
+              <span class="tag">PRAKTYKA · 6 MIN</span>
+              <h3>Automatyzacja, która daje zespołom przestrzeń.</h3>
+              <p>
+                Trzy procesy, od których warto zacząć swoją przygodę z AI w
+                firmie.
+              </p>
+              <div class="story-foot">NEUROCORE FIELDNOTES　↗</div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="cennik">
+        <div class="wrap">
+          <div class="pricing-top">
+            <div>
+              <div class="eyebrow">Proste plany. Wielkie możliwości.</div>
+              <h2>Skaluj w swoim tempie.</h2>
+            </div>
+            <div class="billing">
+              Miesięcznie
+              <button
+                class="toggle"
+                id="billingToggle"
+                aria-label="Przełącz na rozliczenie roczne"
+              ></button>
+              Rocznie <span class="save">−20%</span>
+            </div>
+          </div>
+          <div class="plans">
+            <article class="plan reveal">
+              <div class="plan-name">STARTER</div>
+              <div class="price" data-month="0" data-year="0">
+                0 <small>zł / mies.</small>
+              </div>
+              <div class="plan-desc">
+                Dobry początek dla osób odkrywających AI.
+              </div>
+              <ul>
+                <li>1 użytkownik</li>
+                <li>Podstawowe modele AI</li>
+                <li>Do 500 zapytań / mies.</li>
+                <li>Wsparcie społeczności</li>
+              </ul>
+              <a href="#nowosci" class="btn btn-ghost">Zacznij bezpłatnie ↗</a>
+            </article>
+            <article class="plan featured reveal">
+              <span class="popular">NAJPOPULARNIEJSZY</span>
+              <div class="plan-name">GROWTH</div>
+              <div class="price" data-month="149" data-year="119">
+                149 <small>zł / mies.</small>
+              </div>
+              <div class="plan-desc">Dla zespołów gotowych na więcej.</div>
+              <ul>
+                <li>Do 10 użytkowników</li>
+                <li>Wszystkie modele AI</li>
+                <li>Agenci i automatyzacje</li>
+                <li>10 000 zapytań / mies.</li>
+              </ul>
+              <a href="#nowosci" class="btn btn-primary">Wybierz Growth ↗</a>
+            </article>
+            <article class="plan reveal">
+              <div class="plan-name">ENTERPRISE</div>
+              <div class="price" data-month="—" data-year="—">
+                — <small>wycena indywidualna</small>
+              </div>
+              <div class="plan-desc">Elastyczność i kontrola dla skali.</div>
+              <ul>
+                <li>Nieograniczona liczba osób</li>
+                <li>Modele na własnych danych</li>
+                <li>Dedykowana infrastruktura</li>
+                <li>Opiekun i SLA</li>
+              </ul>
+              <a href="mailto:hello@neurocore.ai" class="btn btn-ghost"
+                >Porozmawiajmy ↗</a
+              >
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="nowosci">
+        <div class="wrap">
+          <div class="newsletter reveal">
+            <div>
+              <div class="eyebrow">Sygnał z przyszłości</div>
+              <h2>Wiedz, co nadchodzi.</h2>
+              <p>
+                Nowości NeuroCore, inspiracje i najważniejsze sygnały ze świata
+                AI. Bez szumu.
+              </p>
+            </div>
+            <div style="width: min(400px, 100%)">
+              <form class="signup" id="signup">
+                <input
+                  type="email"
+                  required
+                  placeholder="Twój adres e-mail"
+                  aria-label="Twój adres e-mail"
+                /><button aria-label="Zapisz się">↗</button>
+              </form>
+              <div class="success" id="signupMessage"></div>
+              <div
+                class="mono"
+                style="color: #5d6472; font-size: 8px; margin-top: 12px"
+              >
+                RZADKO WYSYŁAMY. ZAWSZE Z SENSEM.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="wrap foot-inner">
+        <a class="brand" href="#home"
+          ><span class="brand-mark">◈</span> neurocore</a
+        ><span>© 2026 NeuroCore AI. Inteligencja w dobrych rękach.</span>
+        <div class="foot-links">
+          <a href="#mozliwosci">Prywatność</a><a href="#mozliwosci">Warunki</a
+          ><a href="mailto:hello@neurocore.ai">Kontakt</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      // Proceduralna, lekka wizualizacja 3D bez zewnętrznego silnika.
+      ;(() => {
+        const c = document.getElementById("neuron"),
+          ctx = c.getContext("2d")
+        let w,
+          h,
+          dpr = Math.min(devicePixelRatio || 1, 2),
+          points = [],
+          mouse = { x: 0, y: 0 }
+        function resize() {
+          const r = c.getBoundingClientRect()
+          w = r.width
+          h = r.height
+          c.width = w * dpr
+          c.height = h * dpr
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+          points = []
+          const n = 260
+          for (let i = 0; i < n; i++) {
+            const y = 1 - (i / (n - 1)) * 2,
+              rad = Math.sqrt(1 - y * y),
+              a = Math.PI * (3 - Math.sqrt(5)) * i
+            points.push({
+              x: Math.cos(a) * rad,
+              y,
+              z: Math.sin(a) * rad,
+              r: Math.random() * 1.7 + 0.35,
+              phase: Math.random() * 6.28,
+            })
+          }
+        }
+        function draw(t) {
+          ctx.clearRect(0, 0, w, h)
+          const rot = t * 0.00016,
+            scale = Math.min(w, h) * 0.39,
+            cx = w / 2,
+            cy = h / 2
+          const p = points
+            .map((o) => {
+              let x = o.x * Math.cos(rot) - o.z * Math.sin(rot),
+                z = o.x * Math.sin(rot) + o.z * Math.cos(rot),
+                tilt = 0.2 + mouse.y * 0.12,
+                yy = o.y * Math.cos(tilt) - z * Math.sin(tilt),
+                zz = o.y * Math.sin(tilt) + z * Math.cos(tilt),
+                pers = 2.6 / (2.6 + zz * 0.42)
+              return {
+                ...o,
+                sx: cx + x * scale * pers + mouse.x * 10,
+                sy: cy + yy * scale * pers,
+                depth: zz,
+                pers,
+              }
+            })
+            .sort((a, b) => a.depth - b.depth)
+          for (let i = 0; i < p.length; i++) {
+            let a = p[i]
+            for (let j = i + 1; j < Math.min(i + 9, p.length); j++) {
+              let b = p[j],
+                dist = Math.hypot(a.sx - b.sx, a.sy - b.sy)
+              if (dist < scale * 0.2) {
+                let alpha = (1 - dist / (scale * 0.2)) * 0.2 * a.pers
+                ctx.strokeStyle = `rgba(135,143,255,${alpha})`
+                ctx.lineWidth = 0.55
+                ctx.beginPath()
+                ctx.moveTo(a.sx, a.sy)
+                ctx.lineTo(b.sx, b.sy)
+                ctx.stroke()
+              }
+            }
+          }
+          for (const a of p) {
+            const pulse = (Math.sin(t * 0.0016 + a.phase) + 1) * 0.5
+            ctx.beginPath()
+            ctx.arc(
+              a.sx,
+              a.sy,
+              a.r * (0.7 + pulse * 0.45) * a.pers,
+              0,
+              Math.PI * 2,
+            )
+            ctx.fillStyle =
+              a.depth > -0.15
+                ? `rgba(166,255,212,${(0.34 + pulse * 0.58) * a.pers})`
+                : `rgba(164,145,255,${(0.28 + pulse * 0.48) * a.pers})`
+            ctx.shadowBlur = a.r > 1 ? 12 : 4
+            ctx.shadowColor = a.depth > -0.15 ? "#a6ffd4" : "#a88bff"
+            ctx.fill()
+          }
+          ctx.shadowBlur = 0
+          requestAnimationFrame(draw)
+        }
+        resize()
+        requestAnimationFrame(draw)
+        addEventListener("resize", resize)
+        c.parentElement.addEventListener("mousemove", (e) => {
+          let r = c.getBoundingClientRect()
+          mouse.x = (e.clientX - r.left) / r.width - 0.5
+          mouse.y = (e.clientY - r.top) / r.height - 0.5
+        })
+        c.parentElement.addEventListener(
+          "mouseleave",
+          () => (mouse = { x: 0, y: 0 }),
+        )
+      })()
+      const observer = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible")
+              observer.unobserve(e.target)
+            }
+          }),
+        { threshold: 0.12 },
+      )
+      document.querySelectorAll(".reveal").forEach((e) => observer.observe(e))
+      document
+        .getElementById("billingToggle")
+        .addEventListener("click", (e) => {
+          e.currentTarget.classList.toggle("annual")
+          document.querySelectorAll(".price[data-month]").forEach((p) => {
+            let year = e.currentTarget.classList.contains("annual")
+            p.innerHTML = `${p.dataset[year ? "year" : "month"]} <small>${p.dataset.month === "—" ? "wycena indywidualna" : "zł / mies."}</small>`
+          })
+        })
+      const form = document.getElementById("chatForm"),
+        input = document.getElementById("chatInput"),
+        messages = document.getElementById("messages")
+      form.addEventListener("submit", (e) => {
+        e.preventDefault()
+        let q = input.value.trim()
+        if (!q) return
+        let u = document.createElement("div")
+        u.className = "msg user"
+        u.textContent = q
+        messages.append(u)
+        input.value = ""
+        let typing = document.createElement("div")
+        typing.className = "msg ai"
+        typing.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>'
+        messages.append(typing)
+        messages.scrollTop = messages.scrollHeight
+        setTimeout(() => {
+          typing.textContent =
+            "Dobry kierunek. NeuroCore może pomóc rozbić ten temat na konkretne kroki, połączyć wiedzę z Twoich danych i wskazać następne działanie. Chcesz, żebym rozwinął któryś z tych wątków?"
+          messages.scrollTop = messages.scrollHeight
+        }, 850)
+      })
+      document.getElementById("signup").addEventListener("submit", (e) => {
+        e.preventDefault()
+        document.getElementById("signupMessage").textContent =
+          "Dziękujemy — jesteś na liście!"
+        e.currentTarget.reset()
+      })
+    </script>
+  </body>
+</html>
